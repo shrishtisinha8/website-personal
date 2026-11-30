@@ -127,6 +127,9 @@
 .bio-point-identity { display: flex; align-items: center; gap: 12px; min-width: 0; margin-bottom: 4px; }
 .bio-point-identity strong { min-width: 0; }
 .education-identity { display: flex; align-items: flex-start; gap: 14px; margin-top: 16px; }
+.education-strip { align-items: start; }
+.education-strip > #education-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 0; font: 600 1.25rem/1.4 var(--sans); color: #30203d; }
+.education-main .education-identity { margin-top: 0; }
 .education-identity > div { min-width: 0; }
 .education-institution { flex-wrap: wrap; gap: 4px 14px; }
 .education-thesis-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
