@@ -16,10 +16,12 @@ window.siteContent = {
       "points": [
         {
           "label": "Wells Fargo",
+          "organisation": "wells-fargo",
           "body": "I evaluated fraud models and worked on model risk and documentation."
         },
         {
           "label": "University College London",
+          "organisation": "ucl",
           "body": "I modelled the impacts of land use and climate change on biodiversity."
         },
         {
@@ -30,6 +32,7 @@ window.siteContent = {
     },
     {
       "title": "Current contributions",
+      "organisation": "cdr-fyi",
       "icon": "leaf",
       "body": "I’m currently contributing at CDR.fyi, developing high-quality market reports and resources for the durable CDR industry."
     },
@@ -48,6 +51,7 @@ window.siteContent = {
     },
     {
       "title": "Types of CDR purchases",
+      "organisation": "cdr-fyi",
       "detail": "Co-authored with Alexander Rink for CDR.fyi. A blog post explaining spot, forward, pre-purchase and offtake structures, and the delivery, payment and risk trade-offs buyers need to consider.",
       "url": "https://www.cdr.fyi/blog/types-of-cdr-purchases-buyers-guide#download",
       "linkLabel": "Read CDR.fyi post"

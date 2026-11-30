@@ -1,0 +1,12 @@
+{
+  "purpose": "Identify organisations mentioned in Shrishti Sinha's education, experience and work samples. Marks retain their original artwork and colours.",
+  "assets": [
+    { "file": "wells-fargo.png", "organisation": "Wells Fargo", "source": "https://www17.wellsfargomedia.com/assets/images/logos/wellsfargo/logo_974x1050.png", "page": "https://www.wellsfargo.com/" },
+    { "file": "bits-pilani.png", "organisation": "BITS Pilani", "source": "https://www.bits-pilani.ac.in/wp-content/uploads/cropped-favicon-1-192x192.png", "page": "https://www.bits-pilani.ac.in/" },
+    { "file": "ucl.svg", "organisation": "University College London", "source": "https://cdn.ucl.ac.uk/logos/ucl/ucl-logo--secondary-inverted.svg", "page": "https://www.ucl.ac.uk/brand-and-experience/brand/visual-guidelines/logo/logo-guidelines" },
+    { "file": "cdr-fyi.png", "organisation": "CDR.fyi", "source": "https://www.cdr.fyi/home/cdr-fyi-logo.png", "page": "https://www.cdr.fyi/" },
+    { "file": "net-zero-tracker.svg", "organisation": "Net Zero Tracker", "source": "https://zerotracker.net/logo.svg", "page": "https://zerotracker.net/" },
+    { "file": "inspire-dst.jpg", "organisation": "INSPIRE programme, Department of Science and Technology", "source": "https://online-inspire.gov.in/images/dst-logo.jpg", "page": "https://online-inspire.gov.in/" }
+  ],
+  "maxPlanck": { "display": "Use the existing research icon and institution name; do not substitute another institute's logo.", "guidance": "https://www.mpikg.mpg.de/logo", "reason": "Published Max Planck guidance restricts logo use on private websites." }
+}

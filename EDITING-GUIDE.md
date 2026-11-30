@@ -139,3 +139,11 @@ Each work entry uses `contribution-points`: every list item contains a decorativ
 Bio block icons use names such as `research`, `chart`, `globe`, `leaf`, `strategy`, `briefcase`, `check`, `project`, `pen`, `music`, `graduation`, `award`, `heart`, `spark` or `science`. Icons are decorative; keep the visible text labels so the content is understandable without them.
 
 The small floating landing icons pause with the same motion control as the moving circles. Music remains confined to the Outside work block.
+
+## Organisation logos
+
+Official logo artwork is stored in `public/assets/organisations/`. `sources.json` records the original official URLs. The logos use `object-fit: contain` so they are not cropped or stretched, and the original colours are preserved. UCL's white mark sits on a dark tile for contrast.
+
+Work and education logos are beside their visible organisation names in `public/index.html`. Biography points, biography highlights and blog entries in `public/content.js` can also use an optional `organisation` field: `wells-fargo`, `ucl`, `bits-pilani`, `cdr-fyi` or `net-zero-tracker`. The allowed files are mapped in `public/app.js`; a missing or unrecognised field leaves the normal icon or name in place. Keep the visible name and the role descriptions accurate.
+
+Max Planck retains a research icon because its published logo guidance restricts use on private websites. Do not replace it with another institute's mark.

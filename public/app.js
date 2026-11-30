@@ -91,6 +91,31 @@ function createIconBadge(name, extraClass) {
   return badge;
 }
 
+// Organisation artwork is served locally and kept in its original proportions.
+const organisationLogos = {
+  'wells-fargo': 'wells-fargo.png',
+  'ucl': 'ucl.svg',
+  'bits-pilani': 'bits-pilani.png',
+  'cdr-fyi': 'cdr-fyi.png',
+  'net-zero-tracker': 'net-zero-tracker.svg'
+};
+function createOrganisationMark(name, compact = false) {
+  if (!Object.hasOwn(organisationLogos, name)) return null;
+  const badge = document.createElement('span');
+  badge.className = 'organisation-logo organisation-logo--' + name
+    + (compact ? ' organisation-logo--compact' : '');
+  badge.setAttribute('aria-hidden', 'true');
+  const image = document.createElement('img');
+  image.src = 'assets/organisations/' + organisationLogos[name];
+  image.alt = '';
+  image.width = 120;
+  image.height = 60;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  badge.append(image);
+  return badge;
+}
+
 // Render editable biography sections as plain text inside readable blocks.
 const aboutParagraphs = Array.isArray(content.aboutParagraphs)
   ? content.aboutParagraphs.filter(text => typeof text === 'string' && text.trim()) : [];
@@ -128,7 +153,7 @@ if (about && (aboutParagraphs.length || aboutHighlights.length)) {
       heading.className = 'bio-card-title';
       const title = document.createElement('h3');
       title.textContent = item.title;
-      heading.append(createIconBadge(item.icon), title);
+      heading.append(createOrganisationMark(item.organisation, true) || createIconBadge(item.icon), title);
       card.append(heading);
       if (points.length) {
         const list = document.createElement('ul');
@@ -139,7 +164,12 @@ if (about && (aboutParagraphs.length || aboutHighlights.length)) {
           label.textContent = point.label;
           const body = document.createElement('span');
           body.textContent = point.body;
-          row.append(label, body);
+          const identity = document.createElement('div');
+          identity.className = 'bio-point-identity';
+          const logo = createOrganisationMark(point.organisation, true);
+          if (logo) identity.append(logo);
+          identity.append(label);
+          row.append(identity, body);
           list.append(row);
         });
         card.append(list);
@@ -168,7 +198,9 @@ if (work.length) {
     const detail = document.createElement('p');
     detail.className = 'blog-abstract';
     detail.textContent = item.detail;
-    article.append(createIconBadge('pen', 'blog-icon'), title, detail);
+    const blogMark = createOrganisationMark(item.organisation);
+    if (blogMark) blogMark.classList.add('blog-icon');
+    article.append(blogMark || createIconBadge('pen', 'blog-icon'), title, detail);
     const url = safeUrl(item.url, 'content');
     if (url) {
       const link = document.createElement('a');

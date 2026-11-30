@@ -107,3 +107,30 @@
   .float-strategy { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .landing-stage:not([data-motion="running"]) .interest-float { animation-play-state: paused; } }
+
+/* Authentic organisation marks identify experience without replacing the names. */
+.organisation-logo { display: inline-flex; flex: none; width: 64px; height: 64px; padding: 7px; align-items: center; justify-content: center; border: 1px solid #ded2e7; border-radius: 10px; background: #ffffff; }
+.organisation-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.organisation-logo--ucl { width: 96px; height: 56px; padding: 12px; background: #30213f; border-color: #30213f; }
+.organisation-logo--cdr-fyi { width: 112px; height: 56px; padding: 9px; }
+.organisation-logo--net-zero-tracker { width: 128px; height: 56px; padding: 9px; }
+.organisation-logo--compact { width: 44px; height: 44px; padding: 4px; border-radius: 8px; }
+.organisation-logo--ucl.organisation-logo--compact { width: 74px; height: 44px; padding: 9px; }
+.organisation-logo--cdr-fyi.organisation-logo--compact { width: 88px; height: 44px; padding: 7px; }
+.organisation-heading { display: flex; align-items: center; gap: 14px; min-width: 0; margin: 0 0 14px; }
+.experience-card .organisation-heading h3 { min-width: 0; margin: 0; font: 600 1.5rem/1.35 var(--sans); letter-spacing: -.4px; color: var(--ink); }
+.bio-point-identity { display: flex; align-items: center; gap: 12px; min-width: 0; margin-bottom: 4px; }
+.bio-point-identity strong { min-width: 0; }
+.education-identity { display: flex; align-items: flex-start; gap: 14px; margin-top: 16px; }
+.education-identity > div { min-width: 0; }
+.education-institution { flex-wrap: wrap; gap: 4px 14px; }
+.education-thesis-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.education-thesis-row .education-thesis { margin: 0; }
+.programme-logo { display: block; width: 100%; max-width: 340px; height: auto; padding: 6px; margin: 10px 0 14px; border: 1px solid #d5c4e2; border-radius: 6px; background: #ffffff; }
+@media (max-width: 680px) {
+  .organisation-heading { gap: 12px; }
+  .experience-card .organisation-heading h3 { font-size: 1.375rem; }
+  .organisation-logo--net-zero-tracker { width: 104px; }
+  .education-identity { gap: 12px; }
+  .education-thesis-row { align-items: flex-start; }
+}
