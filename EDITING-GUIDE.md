@@ -144,6 +144,8 @@ The small floating landing icons pause with the same motion control as the movin
 
 Official logo artwork is stored in `public/assets/organisations/`. `sources.json` records the original official URLs. The logos use `object-fit: contain` so they are not cropped or stretched, and the original colours are preserved. UCL's white mark sits on a dark tile for contrast.
 
-Work and education logos are beside their visible organisation names in `public/index.html`. Biography points, biography highlights and blog entries in `public/content.js` can also use an optional `organisation` field: `wells-fargo`, `ucl`, `bits-pilani`, `cdr-fyi` or `net-zero-tracker`. The allowed files are mapped in `public/app.js`; a missing or unrecognised field leaves the normal icon or name in place. Keep the visible name and the role descriptions accurate.
+Work and education logos are beside their visible organisation names in `public/index.html`. Biography points, biography highlights and blog entries in `public/content.js` can also use an optional `organisation` field: `wells-fargo`, `ucl`, `bits-pilani`, `cdr-fyi`, `net-zero-tracker` or `max-planck`. The allowed files are mapped in `public/app.js`; a missing or unrecognised field leaves the normal icon or name in place. Keep the visible name and the role descriptions accurate.
 
-Max Planck retains a research icon because its published logo guidance restricts use on private websites. Do not replace it with another institute's mark.
+The Max Planck Institute for Evolutionary Biology logo is the exact image supplied by Shrishti. It appears in the background summary and work card without cropping or recolouring.
+
+The biography’s Experience heading sits above the whole card grid so the first Wells Fargo logo and the current-contribution logo align. The Outside work block uses `icons: ["music", "dining"]` to show both music and food interests; an `icons` array can contain up to two supported symbol names. The bold thesis heading and dates are under `education-thesis-title` in `public/index.html`.

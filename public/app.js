@@ -70,7 +70,7 @@ if (linkedinUrl) appendContact('LinkedIn', linkedinUrl.href, true);
 // Only local, explicitly supported symbols can be used by editable content.
 const interestIconNames = new Set([
   'research', 'chart', 'risk', 'globe', 'leaf', 'strategy', 'briefcase', 'check',
-  'project', 'pen', 'music', 'graduation', 'award', 'heart', 'spark', 'science'
+  'project', 'pen', 'music', 'dining', 'graduation', 'award', 'heart', 'spark', 'science'
 ]);
 function createInterestIcon(name) {
   const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -87,7 +87,9 @@ function createInterestIcon(name) {
 function createIconBadge(name, extraClass) {
   const badge = document.createElement('span');
   badge.className = 'icon-badge' + (extraClass ? ' ' + extraClass : '');
-  badge.append(createInterestIcon(name));
+  const names = Array.isArray(name) ? name.filter(icon => interestIconNames.has(icon)).slice(0, 2) : [name];
+  if (names.length > 1) badge.classList.add('icon-badge--pair');
+  (names.length ? names : ['research']).forEach(icon => badge.append(createInterestIcon(icon)));
   return badge;
 }
 
@@ -97,7 +99,8 @@ const organisationLogos = {
   'ucl': 'ucl.svg',
   'bits-pilani': 'bits-pilani.png',
   'cdr-fyi': 'cdr-fyi.png',
-  'net-zero-tracker': 'net-zero-tracker.svg'
+  'net-zero-tracker': 'net-zero-tracker.svg',
+  'max-planck': 'max-planck-evolutionary-biology.png'
 };
 function createOrganisationMark(name, compact = false) {
   if (!Object.hasOwn(organisationLogos, name)) return null;
@@ -143,7 +146,7 @@ if (about && (aboutParagraphs.length || aboutHighlights.length)) {
   if (aboutHighlights.length) {
     const grid = document.createElement('div');
     grid.className = 'bio-grid';
-    aboutHighlights.forEach(item => {
+    aboutHighlights.forEach((item, index) => {
       const points = Array.isArray(item.points) ? item.points.filter(point => point
         && typeof point.label === 'string' && point.label.trim()
         && typeof point.body === 'string' && point.body.trim()) : [];
@@ -153,8 +156,15 @@ if (about && (aboutParagraphs.length || aboutHighlights.length)) {
       heading.className = 'bio-card-title';
       const title = document.createElement('h3');
       title.textContent = item.title;
-      heading.append(createOrganisationMark(item.organisation, true) || createIconBadge(item.icon), title);
-      card.append(heading);
+      heading.append(createOrganisationMark(item.organisation, true) || createIconBadge(item.icons || item.icon), title);
+      if (points.length) {
+        heading.classList.add('bio-grid-heading');
+        heading.id = 'bio-highlight-heading-' + index;
+        card.setAttribute('aria-labelledby', heading.id);
+        fragment.append(heading);
+      } else {
+        card.append(heading);
+      }
       if (points.length) {
         const list = document.createElement('ul');
         list.className = 'bio-points';

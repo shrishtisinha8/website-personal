@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="portrait.css?v=7">
   <link rel="stylesheet" href="theme.css?v=7">
   <link rel="stylesheet" href="experience.css?v=1">
-  <link rel="stylesheet" href="clarity.css?v=3">
-  <script src="content.js?v=14" defer></script>
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="clarity.css?v=4">
+  <script src="content.js?v=15" defer></script>
+  <script src="app.js?v=11" defer></script>
   <script src="experience.js?v=2" defer></script>
 </head>
 <body>
@@ -32,6 +32,7 @@
 <symbol id="icon-project" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
 <symbol id="icon-pen" viewBox="0 0 24 24"><path d="m4 20 5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5ZM14 6l4 4M5 15l4 4"/></symbol>
 <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><ellipse cx="6.5" cy="18" rx="2.5" ry="3"/><ellipse cx="17.5" cy="16" rx="2.5" ry="3"/></symbol>
+<symbol id="icon-dining" viewBox="0 0 24 24"><path d="M3 3v6a3 3 0 0 0 6 0V3M6 3v18M17 12v9"/><ellipse cx="17" cy="7" rx="3" ry="5"/></symbol>
 <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11v6c3 3 9 3 12 0v-6M22 9v7"/></symbol>
 <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></symbol>
 <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5 5 0 0 0-7.1 0L12 7l-1.4-1.5a5 5 0 0 0-7.1 7.1L12 21l8.5-8.4a5 5 0 0 0 0-7.1Z"/></symbol>
@@ -88,14 +89,15 @@
       <div class="section-intro"><p class="eyebrow">ABOUT ME</p><h2 id="about-title">The same curiosity,<br><em>across disciplines.</em></h2></div>
       <div class="about-copy">
         <div class="bio-intro"><p class="lead">My background spans banking analytics, carbon removal, and research on climate, land use and biodiversity. I’m interested in research, strategy and growth across sectors.</p><p>I’m drawn to work where I can investigate business problems, evaluate opportunities and help teams put plans into action.</p></div>
+        <div class="bio-card-title bio-grid-heading" id="bio-highlight-heading-0"><span class="icon-badge"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-research"></use></svg></span><h3>Experience</h3></div>
         <div class="bio-grid">
-          <article class="bio-card bio-experience"><div class="bio-card-title"><span class="icon-badge"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-research"></use></svg></span><h3>Experience</h3></div><ul class="bio-points">
+          <article class="bio-card bio-experience" aria-labelledby="bio-highlight-heading-0"><ul class="bio-points">
             <li><div class="bio-point-identity"><span class="organisation-logo organisation-logo--wells-fargo organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/wells-fargo.png" alt="" width="74" height="44" loading="lazy" decoding="async"></span><strong>Wells Fargo</strong></div><span>I evaluated fraud models and worked on model risk and documentation.</span></li>
             <li><div class="bio-point-identity"><span class="organisation-logo organisation-logo--ucl organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/ucl.svg" alt="" width="74" height="44" loading="lazy" decoding="async"></span><strong>University College London</strong></div><span>I modelled the impacts of land use and climate change on biodiversity.</span></li>
-            <li><strong>Max Planck</strong><span>I supported population-dynamics research.</span></li>
+            <li><div class="bio-point-identity"><span class="organisation-logo organisation-logo--max-planck organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/max-planck-evolutionary-biology.png" alt="" width="50" height="60" loading="lazy" decoding="async"></span><strong>Max Planck</strong></div><span>I supported population-dynamics research.</span></li>
           </ul></article>
           <article class="bio-card"><div class="bio-card-title"><span class="organisation-logo organisation-logo--cdr-fyi organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/cdr-fyi.png" alt="" width="88" height="44" loading="lazy" decoding="async"></span><h3>Current contributions</h3></div><p>I’m currently contributing at CDR.fyi, developing high-quality market reports and resources for the durable CDR industry.</p></article>
-          <article class="bio-card"><div class="bio-card-title"><span class="icon-badge"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-music"></use></svg></span><h3>Outside work</h3></div><p>Outside work: singing, practising guitar and drums, exploring new instruments, learning music production, and trying new recipes and cuisines.</p></article>
+          <article class="bio-card"><div class="bio-card-title"><span class="icon-badge icon-badge--pair"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-music"></use></svg><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-dining"></use></svg></span><h3>Outside work</h3></div><p>Outside work: singing, practising guitar and drums, exploring new instruments, learning music production, and trying new recipes and cuisines.</p></article>
         </div>
         <a class="text-link" href="#interests">Explore my focus areas</a>
       </div>
@@ -104,7 +106,7 @@
           <h3 id="education-title"><span class="icon-badge"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-graduation"></use></svg></span><span>Education</span></h3>
           <div class="education-identity"><span class="organisation-logo organisation-logo--bits-pilani" aria-hidden="true"><img src="assets/organisations/bits-pilani.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span><div><p class="education-institution"><strong>BITS Pilani</strong><span>2019–2024</span></p>
           <p class="education-degrees">Integrated M.Sc. (Hons.), Biological Sciences<br>B.E. (Hons.), Electronics &amp; Instrumentation Engineering</p></div></div>
-          <div class="education-thesis-row"><span class="organisation-logo organisation-logo--ucl organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/ucl.svg" alt="" width="92" height="48" loading="lazy" decoding="async"></span><p class="education-thesis">Final-year master’s thesis at University College London’s Centre for Biodiversity and Environment Research.</p></div>
+          <div class="education-thesis-row"><span class="organisation-logo organisation-logo--ucl organisation-logo--compact" aria-hidden="true"><img src="assets/organisations/ucl.svg" alt="" width="92" height="48" loading="lazy" decoding="async"></span><div class="education-thesis-copy"><h4 class="education-thesis-title">Master’s thesis, 2023–2024</h4><p class="education-thesis">Final-year master’s thesis at University College London’s Centre for Biodiversity and Environment Research.</p></div></div>
         </div>
         <div class="education-award"><p class="eyebrow"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-award"></use></svg><span>SCHOLARSHIP</span></p><img class="programme-logo" src="assets/organisations/inspire-dst.jpg" alt="INSPIRE programme, Department of Science and Technology" width="873" height="92" loading="lazy" decoding="async"><p class="award-title">INSPIRE Scholarship recipient</p><p class="award-issuer">Ministry of Science &amp; Technology, Government of India</p><p class="award-context">Awarded for securing <strong>All India Rank 9</strong> in the Grade 12 board examinations.</p></div>
       </section>
@@ -202,7 +204,7 @@
             </article>
             <article class="portfolio-entry experience-entry experience-card">
               <p class="experience-category"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-leaf"></use></svg><span>Biodiversity research</span></p>
-              <h3>Max Planck Institute for Evolutionary Biology</h3>
+              <div class="organisation-heading"><span class="organisation-logo organisation-logo--max-planck" aria-hidden="true"><img src="assets/organisations/max-planck-evolutionary-biology.png" alt="" width="76" height="88" loading="lazy" decoding="async"></span><h3>Max Planck Institute for Evolutionary Biology</h3></div>
               <p class="experience-meta"><span class="experience-role">Research Intern</span><span class="experience-dates">August – October 2022</span></p>
               <ul class="contribution-points"><li><span class="point-icon"><svg class="interest-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-science"></use></svg></span><div class="point-copy">Supported research on <strong>population dynamics</strong> and <strong>herbicide-resistance evolution</strong> in perennial weeds.</div></li></ul>
               </article>

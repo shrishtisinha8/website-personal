@@ -26,6 +26,7 @@ window.siteContent = {
         },
         {
           "label": "Max Planck",
+          "organisation": "max-planck",
           "body": "I supported population-dynamics research."
         }
       ]
@@ -39,6 +40,7 @@ window.siteContent = {
     {
       "title": "Outside work",
       "icon": "music",
+      "icons": ["music", "dining"],
       "body": "Outside work: singing, practising guitar and drums, exploring new instruments, learning music production, and trying new recipes and cuisines."
     }
   ],

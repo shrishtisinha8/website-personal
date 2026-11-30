@@ -3,6 +3,7 @@
 .interest-symbol { display: inline-block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 .icon-badge { display: inline-flex; width: 42px; height: 42px; flex: none; align-items: center; justify-content: center; border: 1px solid #d5bde8; border-radius: 12px; background: #ece0f7; color: #69378d; }
 .icon-badge .interest-symbol { width: 23px; height: 23px; }
+.icon-badge--pair { width: 76px; gap: 8px; }
 .section-intro > .eyebrow, .section-top .eyebrow, .connect-copy .eyebrow { font-size: .875rem; letter-spacing: .1em; }
 
 /* Small, quiet motifs personalise the landing screen without covering its copy. */
@@ -28,6 +29,8 @@
 .bio-card { padding: 22px; border: 1px solid #d5c4e2; border-radius: 14px; background: #ffffff; min-width: 0; }
 .bio-experience { grid-row: span 2; }
 .bio-card-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.bio-card-title, .bio-point-identity { min-height: 44px; }
+.bio-grid-heading { margin: 24px 0 0; }
 .bio-card-title h3 { font: 600 1.25rem/1.4 var(--sans); color: #30203d; letter-spacing: -.3px; margin: 0; }
 .about-copy .bio-card p { font-size: 1.125rem; line-height: 1.65; color: #51435f; margin: 0; }
 .bio-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
@@ -114,9 +117,11 @@
 .organisation-logo--ucl { width: 96px; height: 56px; padding: 12px; background: #30213f; border-color: #30213f; }
 .organisation-logo--cdr-fyi { width: 112px; height: 56px; padding: 9px; }
 .organisation-logo--net-zero-tracker { width: 128px; height: 56px; padding: 9px; }
+.organisation-logo--max-planck { width: 76px; height: 88px; padding: 5px; }
 .organisation-logo--compact { width: 44px; height: 44px; padding: 4px; border-radius: 8px; }
 .organisation-logo--ucl.organisation-logo--compact { width: 74px; height: 44px; padding: 9px; }
 .organisation-logo--cdr-fyi.organisation-logo--compact { width: 88px; height: 44px; padding: 7px; }
+.organisation-logo--max-planck.organisation-logo--compact { width: 50px; height: 60px; padding: 4px; }
 .organisation-heading { display: flex; align-items: center; gap: 14px; min-width: 0; margin: 0 0 14px; }
 .experience-card .organisation-heading h3 { min-width: 0; margin: 0; font: 600 1.5rem/1.35 var(--sans); letter-spacing: -.4px; color: var(--ink); }
 .bio-point-identity { display: flex; align-items: center; gap: 12px; min-width: 0; margin-bottom: 4px; }
@@ -126,6 +131,8 @@
 .education-institution { flex-wrap: wrap; gap: 4px 14px; }
 .education-thesis-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
 .education-thesis-row .education-thesis { margin: 0; }
+.education-thesis-copy { min-width: 0; }
+.education-thesis-title { font: 700 1.125rem/1.5 var(--sans); color: #382248; margin: 0 0 5px; }
 .programme-logo { display: block; width: 100%; max-width: 340px; height: auto; padding: 6px; margin: 10px 0 14px; border: 1px solid #d5c4e2; border-radius: 6px; background: #ffffff; }
 @media (max-width: 680px) {
   .organisation-heading { gap: 12px; }
