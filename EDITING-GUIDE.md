@@ -149,3 +149,7 @@ Work and education logos are beside their visible organisation names in `public/
 The Max Planck Institute for Evolutionary Biology logo is the exact image supplied by Shrishti. It appears in the background summary and work card without cropping or recolouring.
 
 The biography’s Experience heading sits above the whole card grid so the first Wells Fargo logo and the current-contribution logo align. The Outside work block uses `icons: ["music", "dining"]` to show both music and food interests; an `icons` array can contain up to two supported symbol names. The bold thesis heading and dates are under `education-thesis-title` in `public/index.html`.
+
+## Headline contrast
+
+Experience, Education and How I work use the same `section-heading-banner` style: a deep purple bar, light text and a larger bold title above the content. Education details sit inside `education-panel`, below its heading, so its placement matches Experience. Major page headings have accent rules, while card headings use a smaller bold style. The shared rules are at the end of `public/clarity.css`; keep reading areas light and retain the distinction between section headlines and card titles.

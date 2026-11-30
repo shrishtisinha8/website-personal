@@ -158,7 +158,7 @@ if (about && (aboutParagraphs.length || aboutHighlights.length)) {
       title.textContent = item.title;
       heading.append(createOrganisationMark(item.organisation, true) || createIconBadge(item.icons || item.icon), title);
       if (points.length) {
-        heading.classList.add('bio-grid-heading');
+        heading.classList.add('bio-grid-heading', 'section-heading-banner');
         heading.id = 'bio-highlight-heading-' + index;
         card.setAttribute('aria-labelledby', heading.id);
         fragment.append(heading);
