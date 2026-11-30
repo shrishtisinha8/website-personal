@@ -1,0 +1,98 @@
+/* One consistent icon system connects interests to the evidence below. */
+.icon-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.interest-symbol { display: inline-block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.icon-badge { display: inline-flex; width: 42px; height: 42px; flex: none; align-items: center; justify-content: center; border: 1px solid #d5bde8; border-radius: 12px; background: #ece0f7; color: #69378d; }
+.icon-badge .interest-symbol { width: 23px; height: 23px; }
+.section-intro > .eyebrow, .section-top .eyebrow, .connect-copy .eyebrow { font-size: .875rem; letter-spacing: .1em; }
+
+/* Small, quiet motifs personalise the landing screen without covering its copy. */
+.interest-float { position: absolute; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid #d2b6e44d; border-radius: 17px; color: #d5b6ed; background: #ffffff06; opacity: .6; animation: interest-drift 10s ease-in-out infinite alternate; }
+.interest-float .interest-symbol { width: 27px; height: 27px; }
+.float-research { top: 14%; left: 46%; animation-duration: 11s; animation-delay: -4s; }
+.float-leaf { top: 12%; right: 11%; animation-duration: 9s; animation-delay: -1s; }
+.float-strategy { bottom: 13%; left: 39%; animation-duration: 13s; animation-delay: -6s; }
+@keyframes interest-drift { from { transform: translate3d(0,0,0) rotate(-7deg); } to { transform: translate3d(4px,-12px,0) rotate(5deg); } }
+.landing-stage[data-motion="paused"] .interest-float { animation-play-state: paused; }
+.skills-ribbon { gap: 10px 14px; padding-block: 18px; }
+.skills-ribbon .focus-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid #cdb8df; border-radius: 100px; background: #f8f3fccc; color: #3d2850; font: 500 .875rem/1.5 var(--sans); }
+.focus-chip .interest-symbol { width: 17px; height: 17px; color: #79489b; }
+
+/* The biography becomes a short introduction and distinct, labelled blocks. */
+.about.section-shell { grid-template-columns: 1fr; gap: 24px; }
+.about .section-intro { max-width: 880px; }
+.about-copy { padding-top: 0; }
+.bio-intro { padding: 24px 28px; border: 1px solid #cbb6df; border-radius: 15px; background: #eee3f7; }
+.about-copy .bio-intro .lead { font-size: 1.375rem; line-height: 1.55; color: #30203d; margin: 0 0 14px; }
+.about-copy .bio-intro p:not(.lead) { font: 400 1.125rem/1.65 var(--sans); color: #51405f; margin: 0; }
+.bio-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 16px; }
+.bio-card { padding: 22px; border: 1px solid #d5c4e2; border-radius: 14px; background: #ffffff; min-width: 0; }
+.bio-experience { grid-row: span 2; }
+.bio-card-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.bio-card-title h3 { font: 600 1.25rem/1.4 var(--sans); color: #30203d; letter-spacing: -.3px; margin: 0; }
+.about-copy .bio-card p { font-size: 1.125rem; line-height: 1.65; color: #51435f; margin: 0; }
+.bio-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.bio-points li { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid #e9dfee; }
+.bio-points li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bio-points strong { font: 600 1.125rem/1.5 var(--sans); color: #382248; }
+.bio-points span { font-size: 1.125rem; line-height: 1.6; color: #51435f; }
+.about-copy > .text-link { margin-top: 18px; }
+.education-main h3, .education-award .eyebrow { display: flex; align-items: center; gap: 10px; }
+.education-main h3 > .interest-symbol { width: 24px; height: 24px; color: #6c3d8d; }
+.education-award .eyebrow > .interest-symbol { color: #744393; }
+.award-context strong { color: #4d236d; font-weight: 700; }
+.approach-grid { gap: 16px; }
+.approach-grid li { padding: 20px; border: 1px solid #d5c4e2; border-radius: 12px; background: #ffffff; }
+.approach-grid h4 { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; margin-bottom: 10px; }
+.approach-grid h4 .interest-symbol { color: #78499a; }
+.approach-grid p { font-size: 1.125rem; line-height: 1.65; color: #51435f; }
+
+/* Each contribution has one visual marker and a readable highlight. */
+.work-section .experience-grid > .experience-card { border-color: #cab6dc; border-top-color: #a27cbf; background: #ffffff; }
+.experience-card .experience-category { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 100px; background: #eee4f7; color: #623c7d; margin-bottom: 14px; }
+.experience-category .interest-symbol { width: 17px; height: 17px; }
+.contribution-points { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.contribution-points > li { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border: 1px solid #e1d2ec; border-radius: 10px; background: #f4edf9; }
+.point-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: 2px; border-radius: 8px; background: #ffffff; color: #754596; }
+.point-icon .interest-symbol { width: 18px; height: 18px; }
+.point-copy { min-width: 0; font: 400 1.125rem/1.65 var(--sans); color: #493a56; }
+.point-copy strong { color: #4f216e; font-weight: 700; }
+.experience-detail-body p { padding: 12px 14px; border-left: 3px solid #c7aadd; border-radius: 0 8px 8px 0; background: #f6f0fa; }
+.detail-points li::marker { color: #7b4c9d; }
+.work-overview #work-portfolio .portfolio-entry { border-color: #d1bbdf; background: #ffffff; }
+.blog-icon { margin-bottom: 14px; }
+.work-overview #work-portfolio .blog-abstract { padding: 12px 14px; border-left: 3px solid #c2a0da; border-radius: 0 8px 8px 0; background: #f4edf9; color: #4d3d5c; line-height: 1.65; }
+
+/* Focus areas and next roles are short, scannable lists. */
+.interest-card > .icon-badge { margin-bottom: 16px; }
+.focus-points, .roles-list, .next-points { padding: 0; margin: 0; list-style: none; }
+.focus-points { display: grid; gap: 12px; margin-bottom: 18px; }
+.focus-points li { display: flex; align-items: flex-start; gap: 9px; font-size: 1.125rem; line-height: 1.6; color: #51435f; }
+.focus-points .interest-symbol { width: 17px; height: 17px; margin-top: 5px; color: #8655a7; }
+.roles-interest-note { grid-template-columns: 1fr; gap: 14px; padding: 22px; border: 1px solid #c8afd9; border-radius: 14px; background: #f7f1fb; }
+.roles-interest-note h3 { font-size: 1.375rem; }
+.roles-interest-note p { font-size: 1.125rem; }
+.roles-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.roles-list li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #d5c1e4; border-radius: 9px; background: #ffffff; font-size: 1.125rem; line-height: 1.5; color: #46314f; }
+.roles-list li:last-child { grid-column: 1 / -1; }
+.roles-list .interest-symbol { color: #8150a0; }
+.next-points { display: grid; gap: 12px; max-width: 520px; margin-top: 20px; }
+.next-points li { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border: 1px solid #a181ba40; border-radius: 10px; background: #ffffff07; font-size: 1.125rem; line-height: 1.6; color: #ede2f5; }
+.next-points .interest-symbol { margin-top: 4px; color: #d7b7ef; }
+
+@media (max-width: 680px) {
+  .bio-intro { padding: 20px; }
+  .bio-grid { grid-template-columns: 1fr; }
+  .bio-experience { grid-row: auto; }
+  .bio-card { padding: 20px; }
+  .bio-card-title { gap: 10px; }
+  .contribution-points > li { padding: 12px; gap: 9px; }
+  .roles-list { grid-template-columns: 1fr; }
+  .roles-interest-note { padding: 20px; }
+  .roles-list li:last-child { grid-column: auto; }
+  .interest-float { width: 43px; height: 43px; border-radius: 13px; opacity: .42; }
+  .interest-float .interest-symbol { width: 22px; height: 22px; }
+  .float-research { top: 13%; left: 7%; }
+  .float-leaf { top: 49%; right: 5%; }
+  .float-strategy { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .landing-stage:not([data-motion="running"]) .interest-float { animation-play-state: paused; } }

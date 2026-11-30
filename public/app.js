@@ -67,18 +67,93 @@ if (typeof content.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(conte
 const linkedinUrl = safeUrl(content.linkedinUrl, 'linkedin');
 if (linkedinUrl) appendContact('LinkedIn', linkedinUrl.href, true);
 
-// Render the editable text with textContent, so it stays plain text.
-if (Array.isArray(content.aboutParagraphs) && content.aboutParagraphs.some(p => typeof p === 'string' && p.trim())) {
-  const about = document.querySelector('.about-copy');
-  about.querySelectorAll('p').forEach(p => p.remove());
-  const paragraphs = document.createDocumentFragment();
-  content.aboutParagraphs.filter(p => typeof p === 'string' && p.trim()).forEach((text, index) => {
-    const p = document.createElement('p');
-    p.textContent = text;
-    if (index === 0) p.className = 'lead';
-    paragraphs.append(p);
-  });
-  about.prepend(paragraphs);
+// Only local, explicitly supported symbols can be used by editable content.
+const interestIconNames = new Set([
+  'research', 'chart', 'risk', 'globe', 'leaf', 'strategy', 'briefcase', 'check',
+  'project', 'pen', 'music', 'graduation', 'award', 'heart', 'spark', 'science'
+]);
+function createInterestIcon(name) {
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNamespace, 'svg');
+  svg.setAttribute('class', 'interest-symbol');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(svgNamespace, 'use');
+  use.setAttribute('href', '#icon-' + (interestIconNames.has(name) ? name : 'research'));
+  svg.append(use);
+  return svg;
+}
+function createIconBadge(name, extraClass) {
+  const badge = document.createElement('span');
+  badge.className = 'icon-badge' + (extraClass ? ' ' + extraClass : '');
+  badge.append(createInterestIcon(name));
+  return badge;
+}
+
+// Render editable biography sections as plain text inside readable blocks.
+const aboutParagraphs = Array.isArray(content.aboutParagraphs)
+  ? content.aboutParagraphs.filter(text => typeof text === 'string' && text.trim()) : [];
+const aboutHighlights = Array.isArray(content.aboutHighlights)
+  ? content.aboutHighlights.filter(item => item && typeof item.title === 'string' && item.title.trim()
+    && ((typeof item.body === 'string' && item.body.trim())
+      || (Array.isArray(item.points) && item.points.some(point => point
+        && typeof point.label === 'string' && point.label.trim()
+        && typeof point.body === 'string' && point.body.trim())))) : [];
+const about = document.querySelector('.about-copy');
+if (about && (aboutParagraphs.length || aboutHighlights.length)) {
+  const exploreLink = about.querySelector('a[href="#interests"]');
+  const fragment = document.createDocumentFragment();
+  if (aboutParagraphs.length) {
+    const intro = document.createElement('div');
+    intro.className = 'bio-intro';
+    aboutParagraphs.forEach((text, index) => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      if (index === 0) paragraph.className = 'lead';
+      intro.append(paragraph);
+    });
+    fragment.append(intro);
+  }
+  if (aboutHighlights.length) {
+    const grid = document.createElement('div');
+    grid.className = 'bio-grid';
+    aboutHighlights.forEach(item => {
+      const points = Array.isArray(item.points) ? item.points.filter(point => point
+        && typeof point.label === 'string' && point.label.trim()
+        && typeof point.body === 'string' && point.body.trim()) : [];
+      const card = document.createElement('article');
+      card.className = 'bio-card' + (points.length ? ' bio-experience' : '');
+      const heading = document.createElement('div');
+      heading.className = 'bio-card-title';
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      heading.append(createIconBadge(item.icon), title);
+      card.append(heading);
+      if (points.length) {
+        const list = document.createElement('ul');
+        list.className = 'bio-points';
+        points.forEach(point => {
+          const row = document.createElement('li');
+          const label = document.createElement('strong');
+          label.textContent = point.label;
+          const body = document.createElement('span');
+          body.textContent = point.body;
+          row.append(label, body);
+          list.append(row);
+        });
+        card.append(list);
+      } else {
+        const body = document.createElement('p');
+        body.textContent = item.body;
+        card.append(body);
+      }
+      grid.append(card);
+    });
+    fragment.append(grid);
+  }
+  if (exploreLink) fragment.append(exploreLink);
+  about.replaceChildren(fragment);
 }
 
 const work = Array.isArray(content.work) ? content.work.filter(item => item && typeof item.title === 'string' && item.title.trim() && typeof item.detail === 'string' && item.detail.trim()) : [];
@@ -91,8 +166,9 @@ if (work.length) {
     const title = document.createElement('h3');
     title.textContent = item.title;
     const detail = document.createElement('p');
+    detail.className = 'blog-abstract';
     detail.textContent = item.detail;
-    article.append(title, detail);
+    article.append(createIconBadge('pen', 'blog-icon'), title, detail);
     const url = safeUrl(item.url, 'content');
     if (url) {
       const link = document.createElement('a');
@@ -168,4 +244,5 @@ if (posts.length) {
 document.querySelectorAll('a[target="_blank"]').forEach(link => {
   if (!link.hasAttribute('title')) link.title = 'Opens in a new tab';
 });
+
 

@@ -18,6 +18,7 @@ The current résumé file is `public/assets/Resume_ShrishtiSinha_.pdf`. Replace 
 | `portrait.css` | Portrait/logo sizing and styles for new work and writing |
 | `theme.css` | Section contrast, education layout, and work cards |
 | `experience.css` | Landing screen, moving circles, scroll reveals and the purple cursor effect |
+| `clarity.css` | Icon badges, biography blocks, contribution bullets and readable contrasts |
 | `experience.js` | Motion controls, section reveals and cursor interactions |
 | `app.js` | Navigation and the code that displays your editable content |
 | `assets/` | Your illustration, logo, PDF résumé, and other files |
@@ -40,7 +41,7 @@ The PDF becomes accessible to visitors who can access the site. Include the cont
 
 ## Update your bio or links
 
-Edit `aboutParagraphs` in `content.js`. Each quoted item becomes a paragraph. The first is displayed as the lead paragraph. For text with apostrophes, use double quotes around the whole item, or backticks for longer text.
+Edit `aboutParagraphs` in `content.js` for the introductory biography box. The first item is the lead paragraph. Edit `aboutHighlights` for the separate Experience, Current contributions and Outside work blocks. Each block has a `title`, an `icon`, and either `body` text or a list of `points` with a `label` and `body`. For text with apostrophes, use double quotes around the whole item, or backticks for longer text.
 
 Your existing Calendly, email, and LinkedIn links are already filled in. To change them, replace the values of `calendlyUrl`, `email`, or `linkedinUrl`. Empty values hide the corresponding contact link; an empty résumé or Calendly URL shows its coming-soon state.
 
@@ -127,3 +128,14 @@ The shared work-card font and layout rules are at the end of `public/theme.css`.
 The greeting, portrait and “Explore my work” button are at the start of `public/index.html`, under `landing-stage`. The button goes straight to the work cards; “Scroll to explore” starts with the About section. Your background and professional interests are editable in `public/content.js` as before.
 
 The moving line of circles, section reveal styles and purple cursor emoji are in `public/experience.css`. Their controls and behaviour are in `public/experience.js`. The animation can be paused, and visitors who prefer reduced motion get a still background unless they choose to play it. The cursor emoji is limited to mouse/precise pointers; touch and keyboard navigation keep their standard behaviour. All content remains readable if the enhancement script is unavailable.
+
+
+## Icons and readable contribution points
+
+`public/clarity.css` controls the icon badges, short biography blocks and highlighted work points. The icon drawings are the small `icon-definitions` SVG symbols near the start of `public/index.html`; they do not require external image files or a font service.
+
+Each work entry uses `contribution-points`: every list item contains a decorative `point-icon` and the actual text in `point-copy`. To emphasise an existing result or key phrase, wrap only those words in `<strong>...</strong>`. Keep the descriptions and numbers accurate. The longer project dropdowns remain below the points.
+
+Bio block icons use names such as `research`, `chart`, `globe`, `leaf`, `strategy`, `briefcase`, `check`, `project`, `pen`, `music`, `graduation`, `award`, `heart`, `spark` or `science`. Icons are decorative; keep the visible text labels so the content is understandable without them.
+
+The small floating landing icons pause with the same motion control as the moving circles. Music remains confined to the Outside work block.

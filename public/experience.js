@@ -63,7 +63,7 @@
 
   // Content is visible by default; only a working observer enables reveal styling.
   const revealSelector = [
-    '.skills-ribbon', '#about .section-intro', '#about .about-copy', '#education',
+    '.skills-ribbon', '#about .section-intro', '#about .bio-intro', '.bio-card', '#education',
     '.working-style', '#work .section-top', '.resume-summary', '.experience-card',
     '.work-blogs', '#interests .section-top', '.interest-card', '.roles-interest-note',
     '.connect-copy', '.booking-card'
@@ -201,3 +201,4 @@
   });
   onMediaChange(finePointer, syncCursorPreference);
 })();
+
