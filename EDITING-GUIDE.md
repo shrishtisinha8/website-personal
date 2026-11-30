@@ -152,4 +152,4 @@ The biography’s Experience heading sits above the whole card grid so the first
 
 ## Headline contrast
 
-Experience, Education and How I work use the same `section-heading-banner` style: a deep purple bar, light text and a larger bold title above the content. Education details sit inside `education-panel`, below its heading, so its placement matches Experience. Major page headings have accent rules, while card headings use a smaller bold style. The shared rules are at the end of `public/clarity.css`; keep reading areas light and retain the distinction between section headlines and card titles.
+Experience, Education and How I work use the same `section-heading-banner` style: a muted lavender bar, dark plum text and a larger bold title above the content. Education details sit inside `education-panel`, below its heading, so its placement matches Experience. Major page headings have accent rules, while card headings use a smaller bold style. The shared rules are at the end of `public/clarity.css`; keep reading areas light and retain the distinction between section headlines and card titles.
